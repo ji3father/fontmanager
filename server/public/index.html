@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Font Manager</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Page -->
+        <div id="loginPage" class="page">
+            <div class="login-container">
+                <div class="login-box">
+                    <h1>Font Manager</h1>
+                    <p class="subtitle">폰트 관리 시스템</p>
+
+                    <form id="loginForm" onsubmit="login(event)">
+                        <div class="form-group">
+                            <label for="loginUsername">아이디</label>
+                            <input type="text" id="loginUsername" name="username" required autofocus>
+                        </div>
+                        <div class="form-group">
+                            <label for="loginPassword">비밀번호</label>
+                            <input type="password" id="loginPassword" name="password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">
+                            로그인
+                        </button>
+                    </form>
+
+                    <div class="separator">또는</div>
+
+                    <button onclick="showRegisterForm()" class="btn btn-secondary btn-large" style="width: 100%;">
+                        회원가입
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Page -->
+        <div id="registerPage" class="page" style="display: none;">
+            <div class="login-container">
+                <div class="login-box">
+                    <h1>회원가입</h1>
+                    <p class="subtitle">Font Manager 계정 만들기</p>
+
+                    <form id="registerForm" onsubmit="register(event)">
+                        <div class="form-group">
+                            <label for="registerUsername">아이디</label>
+                            <input type="text" id="registerUsername" name="username" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerPassword">비밀번호</label>
+                            <input type="password" id="registerPassword" name="password" required minlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label for="registerEmail">이메일</label>
+                            <input type="email" id="registerEmail" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="registerName">이름</label>
+                            <input type="text" id="registerName" name="name" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-large" style="width: 100%;">
+                            회원가입
+                        </button>
+                    </form>
+
+                    <div class="separator"></div>
+
+                    <button onclick="showLoginForm()" class="btn btn-secondary btn-large" style="width: 100%;">
+                        로그인으로 돌아가기
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboardPage" class="page" style="display: none;">
+            <!-- Header -->
+            <header class="header">
+                <div class="container">
+                    <div class="header-content">
+                        <h1 class="logo">Font Manager</h1>
+                        <div class="header-actions">
+                            <span id="userName" class="user-name"></span>
+                            <button onclick="logout()" class="btn btn-secondary">로그아웃</button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="main-content">
+                <div class="container">
+                    <!-- Actions Bar -->
+                    <div class="actions-bar">
+                        <button onclick="showUploadModal()" class="btn btn-primary">
+                            <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M10 0C4.477 0 0 4.477 0 10s4.477 10 10 10 10-4.477 10-10S15.523 0 10 0zm5 11h-4v4H9v-4H5V9h4V5h2v4h4v2z"/>
+                            </svg>
+                            폰트 업로드
+                        </button>
+                        <button onclick="loadFonts(1)" class="btn btn-secondary">
+                            <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M10 3v2c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5h2c0 3.87-3.13 7-7 7s-7-3.13-7-7 3.13-7 7-7zm5.71 2.71l-1.42-1.42L10 8.59 5.71 4.29 4.29 5.71 10 11.41l5.71-5.7z"/>
+                            </svg>
+                            새로고침
+                        </button>
+                    </div>
+
+                    <!-- Filter Controls (Sort removed) -->
+                    <div class="filter-controls" style="background: white; padding: 12px; border-radius: 8px; margin-bottom: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                            <!-- Search -->
+                            <div style="flex: 1; min-width: 200px;">
+                                <input type="text" id="searchInput" placeholder="폰트명 검색..."
+                                       style="width: 100%; padding: 6px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px;"
+                                       onkeyup="handleSearchChange()">
+                            </div>
+
+                            <!-- Format Filter -->
+                            <div style="min-width: 120px;">
+                                <select id="formatFilter" onchange="handleFilterChange()"
+                                        style="width: 100%; padding: 6px 10px; border: 1px solid #ddd; border-radius: 4px; font-size: 13px;">
+                                    <option value="">모든 포맷</option>
+                                    <option value="ttf">TTF</option>
+                                    <option value="otf">OTF</option>
+                                    <option value="ttc">TTC</option>
+                                </select>
+                            </div>
+
+                            <!-- Results count -->
+                            <div style="margin-left: auto; font-size: 12px; color: #666;">
+                                <span id="resultsCount">전체: 0개</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fonts Table -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>등록된 폰트 목록</h2>
+                        </div>
+                        <div class="table-container">
+                            <table class="fonts-table">
+                                <thead>
+                                    <tr>
+                                        <th>순번</th>
+                                        <th class="sortable" onclick="handleSort('name')" data-sort="name">
+                                            폰트명
+                                            <span class="sort-indicator" id="sort-name"></span>
+                                        </th>
+                                        <th class="sortable" onclick="handleSort('format')" data-sort="format">
+                                            지원 포맷
+                                            <span class="sort-indicator" id="sort-format"></span>
+                                        </th>
+                                        <th class="sortable" onclick="handleSort('fileSize')" data-sort="fileSize">
+                                            용량
+                                            <span class="sort-indicator" id="sort-fileSize"></span>
+                                        </th>
+                                        <th class="sortable" onclick="handleSort('uploadedAt')" data-sort="uploadedAt">
+                                            등록일
+                                            <span class="sort-indicator" id="sort-uploadedAt"></span>
+                                        </th>
+                                        <th class="sortable" onclick="handleSort('uploader')" data-sort="uploader">
+                                            등록자
+                                            <span class="sort-indicator" id="sort-uploader"></span>
+                                        </th>
+                                        <th>작업</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="fontsTableBody">
+                                    <tr>
+                                        <td colspan="7" class="text-center">로딩 중...</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- Pagination Controls -->
+                        <div id="paginationControls" class="pagination-controls" style="display: none; margin-top: 20px; text-align: center;">
+                            <button id="prevPageBtn" onclick="goToPage('prev')" class="btn btn-secondary" disabled>이전</button>
+                            <span id="pageInfo" style="margin: 0 15px; font-size: 14px;">1 / 1</span>
+                            <button id="nextPageBtn" onclick="goToPage('next')" class="btn btn-secondary" disabled>다음</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Upload Modal -->
+        <div id="uploadModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>폰트 업로드</h2>
+                    <button onclick="closeUploadModal()" class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <!-- Upload Type Selection -->
+                    <div class="upload-type-selector" style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 10px; font-weight: 600;">업로드 방식 선택:</label>
+                        <div style="display: flex; gap: 10px;">
+                            <button type="button" id="singleUploadBtn" class="btn btn-primary" onclick="selectUploadType('single')">
+                                개별 폰트 업로드
+                            </button>
+                            <button type="button" id="zipUploadBtn" class="btn btn-secondary" onclick="selectUploadType('zip')">
+                                ZIP 파일로 대량 업로드
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Single Font Upload Form -->
+                    <form id="uploadForm" onsubmit="uploadFont(event)" novalidate>
+                        <div class="form-group">
+                            <label for="fontName">폰트명 (자동 추출됨)</label>
+                            <input type="text" id="fontName" name="fontName" readonly placeholder="폰트 파일을 선택하면 자동으로 추출됩니다">
+                        </div>
+                        <div class="form-group">
+                            <label for="fontFile">폰트 파일 (.ttf, .otf, .ttc)</label>
+                            <input type="file" id="fontFile" name="fontFile"
+                                   accept=".ttf,.otf,.ttc"
+                                   onchange="handleFontFileChange(event)"
+                                   required>
+                        </div>
+                        <div id="duplicateWarning" style="display: none; color: #d32f2f; background: #ffebee; padding: 10px; border-radius: 4px; margin: 10px 0;"></div>
+                        <div class="form-actions">
+                            <button type="button" onclick="closeUploadModal()" class="btn btn-secondary">취소</button>
+                            <button type="submit" id="uploadButton" class="btn btn-primary" disabled>업로드</button>
+                        </div>
+                    </form>
+
+                    <!-- ZIP Upload Form -->
+                    <form id="zipUploadForm" onsubmit="uploadZipFile(event)" style="display: none;" novalidate>
+                        <div class="form-group">
+                            <label for="zipFile">ZIP 파일 선택</label>
+                            <input type="file" id="zipFile" name="zipFile"
+                                   accept=".zip"
+                                   onchange="handleZipFileChange(event)"
+                                   required>
+                            <small style="color: #666; display: block; margin-top: 5px;">
+                                ZIP 파일 내의 모든 폰트 파일(.ttf, .otf, .ttc)이 자동으로 추출되어 등록됩니다.
+                            </small>
+                        </div>
+                        <div id="zipUploadStatus" style="display: none; padding: 10px; border-radius: 4px; margin: 10px 0;"></div>
+                        <div class="form-actions">
+                            <button type="button" onclick="closeUploadModal()" class="btn btn-secondary">취소</button>
+                            <button type="submit" id="zipUploadButton" class="btn btn-primary" disabled>ZIP 업로드</button>
+                        </div>
+                    </form>
+
+                    <!-- ZIP Upload Results -->
+                    <div id="zipUploadResults" style="display: none; margin-top: 20px;">
+                        <h3>업로드 결과</h3>
+                        <div id="zipResultsSummary" style="display: flex; justify-content: space-around; margin: 15px 0; padding: 15px; background: #f5f5f5; border-radius: 4px;">
+                            <div style="text-align: center;">
+                                <div style="font-size: 24px; font-weight: bold; color: #4CAF50;"><span id="zipSuccessCount">0</span></div>
+                                <div style="font-size: 12px; color: #666;">성공</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 24px; font-weight: bold; color: #FFC107;"><span id="zipDuplicateCount">0</span></div>
+                                <div style="font-size: 12px; color: #666;">중복</div>
+                            </div>
+                            <div style="text-align: center;">
+                                <div style="font-size: 24px; font-weight: bold; color: #F44336;"><span id="zipFailedCount">0</span></div>
+                                <div style="font-size: 12px; color: #666;">실패</div>
+                            </div>
+                        </div>
+                        <div id="zipResultsDetail" style="max-height: 300px; overflow-y: auto;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview Modal -->
+        <div id="previewModal" class="modal">
+            <div class="modal-content modal-large">
+                <div class="modal-header">
+                    <h2 id="previewFontName">폰트 미리보기</h2>
+                    <button onclick="closePreviewModal()" class="close-btn">&times;</button>
+                </div>
+                <div class="modal-body" style="padding: 15px;">
+                    <div class="preview-container">
+                        <!-- TTC Font Tabs (hidden by default) -->
+                        <div id="ttcFontTabs" style="display: none; margin-bottom: 15px;">
+                            <div style="border-bottom: 1px solid #ddd; margin-bottom: 10px;">
+                                <div id="fontTabsContainer" style="display: flex; gap: 5px; flex-wrap: wrap;">
+                                    <!-- Tabs will be inserted here dynamically -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Font size selector -->
+                        <div style="margin-bottom: 10px; text-align: center;">
+                            <label for="previewFontSize" style="margin-right: 8px; font-size: 13px;">글자 크기:</label>
+                            <input type="range" id="previewFontSize" min="12" max="36" value="20"
+                                   oninput="updatePreviewFontSize(this.value)"
+                                   style="vertical-align: middle; width: 150px;">
+                            <span id="fontSizeDisplay" style="margin-left: 8px; font-weight: bold; font-size: 13px;">20px</span>
+                        </div>
+
+                        <!-- Preview lines -->
+                        <div id="previewContent" style="line-height: 1.2; padding: 5px; background: #f9f9f9; border-radius: 6px; max-height: 400px; overflow-y: auto;">
+                            <div class="preview-line" style="margin-bottom: 4px; padding: 3px 5px; background: white; border-radius: 3px; overflow-x: auto; overflow-y: hidden;">
+                                <div style="font-size: 9px; color: #999; margin-bottom: 1px;">소문자</div>
+                                <div id="previewLowercase" class="preview-text" style="white-space: nowrap; line-height: 1.1;">
+                                    abcdefghijklmnopqrstuvwxyz
+                                </div>
+                            </div>
+
+                            <div class="preview-line" style="margin-bottom: 4px; padding: 3px 5px; background: white; border-radius: 3px; overflow-x: auto; overflow-y: hidden;">
+                                <div style="font-size: 9px; color: #999; margin-bottom: 1px;">대문자</div>
+                                <div id="previewUppercase" class="preview-text" style="white-space: nowrap; line-height: 1.1;">
+                                    ABCDEFGHIJKLMNOPQRSTUVWXYZ
+                                </div>
+                            </div>
+
+                            <div class="preview-line" style="margin-bottom: 4px; padding: 3px 5px; background: white; border-radius: 3px; overflow-x: auto; overflow-y: hidden;">
+                                <div style="font-size: 9px; color: #999; margin-bottom: 1px;">숫자</div>
+                                <div id="previewNumbers" class="preview-text" style="white-space: nowrap; line-height: 1.1;">
+                                    0123456789
+                                </div>
+                            </div>
+
+                            <div class="preview-line" style="padding: 3px 5px; background: white; border-radius: 3px; overflow-x: auto; overflow-y: hidden;">
+                                <div style="font-size: 9px; color: #999; margin-bottom: 1px;">한글</div>
+                                <div id="previewKorean" class="preview-text" style="white-space: nowrap; line-height: 1.1;">
+                                    가나다라마바사아자차카타파하
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Loading indicator -->
+                        <div id="previewLoading" style="display: none; text-align: center; padding: 40px;">
+                            <div style="font-size: 24px; color: #666;">폰트 로딩 중...</div>
+                        </div>
+
+                        <!-- Error message -->
+                        <div id="previewError" style="display: none; text-align: center; padding: 40px;">
+                            <div style="font-size: 18px; color: #d32f2f;">폰트를 불러올 수 없습니다.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/opentype.js@1.3.4/dist/opentype.min.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

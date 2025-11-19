@@ -1,0 +1,138 @@
+<Window x:Class="FontManagerClient.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Font Manager - Login" Height="450" Width="400"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#2C3E50" Padding="20">
+            <StackPanel>
+                <TextBlock Text="Font Manager"
+                          FontSize="24"
+                          FontWeight="Bold"
+                          Foreground="White"
+                          HorizontalAlignment="Center"/>
+                <TextBlock Text="폰트 관리 클라이언트"
+                          FontSize="12"
+                          Foreground="#ECF0F1"
+                          HorizontalAlignment="Center"
+                          Margin="0,5,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="30,20">
+                <!-- Login Tab -->
+                <StackPanel x:Name="LoginPanel">
+                    <TextBlock Text="로그인"
+                              FontSize="18"
+                              FontWeight="Bold"
+                              Margin="0,0,0,20"/>
+
+                    <TextBlock Text="아이디" Margin="0,10,0,5"/>
+                    <TextBox x:Name="UsernameTextBox"
+                            Height="35"
+                            Padding="10,8"
+                            FontSize="14"/>
+
+                    <TextBlock Text="비밀번호" Margin="0,15,0,5"/>
+                    <PasswordBox x:Name="PasswordBox"
+                                Height="35"
+                                Padding="10,8"
+                                FontSize="14"/>
+
+                    <Button Content="로그인"
+                           Click="LoginButton_Click"
+                           Height="40"
+                           Margin="0,25,0,0"
+                           Background="#3498db"
+                           Foreground="White"
+                           FontSize="14"
+                           FontWeight="Bold"
+                           BorderThickness="0"
+                           Cursor="Hand"/>
+
+                    <Separator Margin="0,20"/>
+
+                    <Button Content="계정이 없으신가요? 회원가입"
+                           Click="ShowRegisterButton_Click"
+                           Height="35"
+                           Background="Transparent"
+                           Foreground="#3498db"
+                           BorderThickness="0"
+                           Cursor="Hand"
+                           FontSize="13"/>
+                </StackPanel>
+
+                <!-- Register Tab -->
+                <StackPanel x:Name="RegisterPanel" Visibility="Collapsed">
+                    <TextBlock Text="회원가입"
+                              FontSize="18"
+                              FontWeight="Bold"
+                              Margin="0,0,0,20"/>
+
+                    <TextBlock Text="아이디" Margin="0,10,0,5"/>
+                    <TextBox x:Name="RegisterUsernameTextBox"
+                            Height="35"
+                            Padding="10,8"
+                            FontSize="14"/>
+
+                    <TextBlock Text="비밀번호 (최소 6자)" Margin="0,15,0,5"/>
+                    <PasswordBox x:Name="RegisterPasswordBox"
+                                Height="35"
+                                Padding="10,8"
+                                FontSize="14"/>
+
+                    <TextBlock Text="이메일" Margin="0,15,0,5"/>
+                    <TextBox x:Name="RegisterEmailTextBox"
+                            Height="35"
+                            Padding="10,8"
+                            FontSize="14"/>
+
+                    <TextBlock Text="이름" Margin="0,15,0,5"/>
+                    <TextBox x:Name="RegisterNameTextBox"
+                            Height="35"
+                            Padding="10,8"
+                            FontSize="14"/>
+
+                    <Button Content="회원가입"
+                           Click="RegisterButton_Click"
+                           Height="40"
+                           Margin="0,25,0,0"
+                           Background="#27ae60"
+                           Foreground="White"
+                           FontSize="14"
+                           FontWeight="Bold"
+                           BorderThickness="0"
+                           Cursor="Hand"/>
+
+                    <Separator Margin="0,20"/>
+
+                    <Button Content="이미 계정이 있으신가요? 로그인"
+                           Click="ShowLoginButton_Click"
+                           Height="35"
+                           Background="Transparent"
+                           Foreground="#3498db"
+                           BorderThickness="0"
+                           Cursor="Hand"
+                           FontSize="13"/>
+                </StackPanel>
+
+                <!-- Status -->
+                <TextBlock x:Name="StatusTextBlock"
+                          Text=""
+                          Foreground="Red"
+                          TextAlignment="Center"
+                          Margin="0,15,0,0"
+                          TextWrapping="Wrap"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>
